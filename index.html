@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#071713" />
+    <meta
+      name="description"
+      content="Ben's curated Christmas 2026 wishlist — a refined collection of electronics, tools, and home technology."
+    />
+    <title>Ben's Christmas List · 2026</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23071713'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='38' fill='%23f3ead6'%3EB%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Italiana&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#wishlist">Skip to wishlist</a>
+
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="Ben's Christmas List home">
+        <span class="wordmark-mark" aria-hidden="true">B</span>
+        <span>Christmas List</span>
+      </a>
+      <p class="season">Holiday 2026</p>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">A considered collection</p>
+          <h1 id="hero-title">All I want for<br /><em>Christmas.</em></h1>
+          <p class="hero-intro">
+            Forty-nine thoughtful picks for flying, building, creating, dressing, and playing.
+            Every button opens the retailer directly—no middleman, no cart.
+          </p>
+          <a class="text-link" href="#wishlist">Explore the collection</a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="ornament ornament-one"></div>
+          <div class="ornament ornament-two"></div>
+          <div class="star">✦</div>
+          <p>Twenty<br /><span>Twenty-Six</span></p>
+        </div>
+      </section>
+
+      <section class="wishlist-shell" id="wishlist" aria-labelledby="collection-title">
+        <div class="collection-heading">
+          <div>
+            <p class="eyebrow">The wishlist</p>
+            <h2 id="collection-title">Four rooms. One list.</h2>
+          </div>
+          <p id="category-summary" aria-live="polite">29 electronics selected</p>
+        </div>
+
+        <div class="category-nav">
+          <div class="category-nav-heading" aria-hidden="true">
+            <span>Browse the list</span>
+            <span>Choose a category</span>
+          </div>
+          <nav class="tabs" aria-label="Wishlist categories">
+            <button class="tab is-active" id="tab-electronics" role="tab" aria-selected="true" aria-controls="panel" data-category="electronics">
+              Electronics <span>29</span>
+            </button>
+            <button class="tab" id="tab-clothes" role="tab" aria-selected="false" aria-controls="panel" data-category="clothes" tabindex="-1">
+              Clothes <span>13</span>
+            </button>
+            <button class="tab" id="tab-soccer" role="tab" aria-selected="false" aria-controls="panel" data-category="soccer" tabindex="-1">
+              Soccer <span>7</span>
+            </button>
+            <button class="tab" id="tab-misc" role="tab" aria-selected="false" aria-controls="panel" data-category="misc" tabindex="-1">
+              Misc <span>0</span>
+            </button>
+          </nav>
+        </div>
+
+        <div id="panel" class="tab-panel" role="tabpanel" aria-labelledby="tab-electronics">
+          <div class="product-grid" id="product-grid"></div>
+          <div class="empty-state" id="empty-state" hidden>
+            <span aria-hidden="true">✦</span>
+            <p class="eyebrow">Ready when you are</p>
+            <h3>More wishes coming soon.</h3>
+            <p>This room is intentionally empty and ready for the next list.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing-note" aria-label="Shopping note">
+        <p class="eyebrow">A small note</p>
+        <p>
+          Prices were checked on November 24, 2026 and can change at the retailer.
+          Quantity notes are part of the wish—especially the lighting project.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Curated for Christmas 2026</p>
+      <a href="#top">Back to top</a>
+    </footer>
+  </body>
+</html>
