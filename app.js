@@ -268,6 +268,24 @@ const wishlist = {
       url: "https://us.store.bambulab.com/products/x2d?id=720069852747550724",
       featured: true,
     },
+    {
+      name: "Fanttik Pix 3 Master Detail Sander",
+      retailer: "Amazon",
+      price: "$79.99",
+      note: "3 speeds · up to 6,000 strokes per minute",
+      description: "A cordless pen-style detail sander for finishing 3D prints and working into tight corners on models.",
+      image: "assets/images/31-fanttik-pix-3.jpg",
+      url: "https://www.amazon.com/dp/B0H6K8SSF1?smid=A30MIYRTO6RN4I&psc=1",
+    },
+    {
+      name: "Fanttik H3 Master Cordless Heat Gun",
+      retailer: "Amazon",
+      price: "$69.99",
+      note: "70 W max · 5 heat levels · 3 airflow settings",
+      description: "A compact cordless heat gun with an LED display for heat-shrink tubing, 3D prints, and small crafts.",
+      image: "assets/images/32-fanttik-h3.jpg",
+      url: "https://www.amazon.com/dp/B0H8XY1M5B?smid=A30MIYRTO6RN4I&psc=1",
+    },
   ],
   clothes: [
     {
