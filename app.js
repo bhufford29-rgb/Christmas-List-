@@ -556,9 +556,14 @@ const tabs = [...document.querySelectorAll(".tab")];
 const panel = document.querySelector("#panel");
 const summary = document.querySelector("#category-summary");
 const updatesList = document.querySelector("#wishlist-updates");
+const updatesDialog = document.querySelector("#updates-dialog");
+const dialogUpdatesList = document.querySelector("#updates-dialog-list");
+const openUpdatesLink = document.querySelector("#open-updates");
 const updates = Object.entries(wishlist).flatMap(([category, products]) =>
   products.filter(({ id, update }) => id && update).map((product) => ({ category, product }))
 );
+const updatesStorageKey = "christmas-wishlist:seen-updates";
+const updatesVersion = JSON.stringify(updates);
 
 function productCard(product, index, headingTag) {
   const anchor = product.id ? ` id="${product.id}" tabindex="-1"` : "";
@@ -654,17 +659,54 @@ function openUpdatedProduct(hash) {
   card.scrollIntoView({ block: "start" });
 }
 
-updatesList.innerHTML = updates.map(({ product }) => `
+const updatesMarkup = updates.map(({ product }) => `
   <li>
     <span class="update-label">${product.update}</span>
     <a href="#${product.id}">${product.name}</a>
   </li>`).join("");
+updatesList.innerHTML = updatesMarkup;
+dialogUpdatesList.innerHTML = updatesMarkup;
 
 updatesList.addEventListener("click", (event) => {
   const link = event.target.closest("a");
   if (link?.hash === window.location.hash) openUpdatedProduct(link.hash);
 });
 
+dialogUpdatesList.addEventListener("click", (event) => {
+  const link = event.target.closest("a");
+  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+  updatesDialog.close();
+  if (link.hash === window.location.hash) {
+    event.preventDefault();
+    openUpdatedProduct(link.hash);
+  }
+});
+
+openUpdatesLink.addEventListener("click", (event) => {
+  if (!updates.length || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+  event.preventDefault();
+  updatesDialog.showModal();
+});
+
+updatesDialog.addEventListener("close", () => {
+  try {
+    localStorage.setItem(updatesStorageKey, updatesVersion);
+  } catch {
+    // The popup still works when browser storage is unavailable.
+  }
+});
+
 window.addEventListener("hashchange", () => openUpdatedProduct(window.location.hash));
 renderCategory("electronics");
 openUpdatedProduct(window.location.hash);
+
+let hasSeenUpdates = false;
+try {
+  hasSeenUpdates = localStorage.getItem(updatesStorageKey) === updatesVersion;
+} catch {
+  // Visitors can dismiss the popup for the current page view.
+}
+
+if (updates.length && !hasSeenUpdates) updatesDialog.showModal();

@@ -19,8 +19,8 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Italiana&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=wishlist-updates" />
-    <script src="app.js?v=wishlist-updates" defer></script>
+    <link rel="stylesheet" href="styles.css?v=updates-popup" />
+    <script src="app.js?v=updates-popup" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#wishlist">Skip to wishlist</a>
@@ -44,7 +44,7 @@
           </p>
           <div class="hero-links">
             <a class="text-link" href="#wishlist">Explore the collection</a>
-            <a class="text-link" href="#whats-new">See what’s new</a>
+            <a class="text-link" id="open-updates" href="#whats-new">See what’s new</a>
           </div>
         </div>
         <div class="hero-art" aria-hidden="true">
@@ -109,6 +109,14 @@
         </p>
       </section>
     </main>
+
+    <dialog class="updates-dialog" id="updates-dialog" aria-labelledby="updates-dialog-title">
+      <h2 id="updates-dialog-title">What’s new</h2>
+      <ul class="updates-dialog-list" id="updates-dialog-list"></ul>
+      <form method="dialog">
+        <button class="updates-dismiss" autofocus>Close updates</button>
+      </form>
+    </dialog>
 
     <footer>
       <p>Curated for Christmas 2026</p>
