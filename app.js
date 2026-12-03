@@ -219,14 +219,15 @@ const wishlist = {
     },
     {
       section: "PC & Desk Setup",
+      id: "nzxt-n7-b550",
+      update: "Updated listing",
       name: "NZXT N7 B550 · Matte White",
-      retailer: "eBay",
-      price: "See listings",
-      note: "Rare discontinued board · availability varies",
+      retailer: "Memory4Less",
+      price: "$400.67",
+      note: "Refurbished · N7-B55XT-W1",
       description: "The white AM4 ATX motherboard requested for an AMD Ryzen build, with B550, DDR4, Wi-Fi 6E, and its full metal cover.",
       image: "assets/images/25-nzxt-n7-b550.jpg",
-      url: "https://www.ebay.com/p/12051292880",
-      verified: false,
+      url: "https://www.memory4less.com/nzxt-computer-system-board-n7-b55xt-w1",
     },
     {
       name: "Corsair FRAME 4000D WOOD RS",
@@ -439,13 +440,16 @@ const wishlist = {
       featured: true,
     },
     {
-      name: "Nike Phantom 6 Low Pro AG",
-      retailer: "Nike",
-      price: "$160.00",
-      note: "White/Dusty Cactus · artificial grass · size TBD",
-      description: "Low-cut soccer cleats with a textured upper and short studs designed for longer artificial grass.",
-      image: "assets/images/soccer-10-nike-phantom.png",
-      url: "https://www.nike.com/t/phantom-6-low-pro-artificial-grass-soccer-cleats-I7PQOlH6/HQ2317-100",
+      id: "strikesphere-soccerbot",
+      update: "New",
+      name: "StrikeSphere SoccerBot 2.0",
+      retailer: "DICK’S Sporting Goods",
+      price: "$59.99",
+      note: "LED ball · 3 speeds · multiplayer mode",
+      description: "An indoor soccer trainer that tracks the ball and tries to tackle it while you practice dribbling.",
+      image: "assets/images/soccer-10-soccerbot.webp",
+      url: "https://www.dickssportinggoods.com/p/strikesphere-soccerbot-2-0-26strusoccs8mwhfytrpi/26strusoccs8mwhfytrpi",
+      status: "Price at Public Lands",
     },
     {
       name: "adidas UEFA Champions League Competition Ball",
@@ -551,8 +555,13 @@ const emptyState = document.querySelector("#empty-state");
 const tabs = [...document.querySelectorAll(".tab")];
 const panel = document.querySelector("#panel");
 const summary = document.querySelector("#category-summary");
+const updatesList = document.querySelector("#wishlist-updates");
+const updates = Object.entries(wishlist).flatMap(([category, products]) =>
+  products.filter(({ id, update }) => id && update).map((product) => ({ category, product }))
+);
 
 function productCard(product, index, headingTag) {
+  const anchor = product.id ? ` id="${product.id}" tabindex="-1"` : "";
   const featuredClass = product.featured ? " featured" : "";
   const priceStatus = product.status || (product.verified === false ? "Price unverified" : "Price verified");
   const verificationClass = product.verified === false ? "verified unverified" : "verified";
@@ -561,7 +570,7 @@ function productCard(product, index, headingTag) {
     : "";
 
   return `
-    <article class="product-card${featuredClass}" style="transition-delay: ${Math.min(index * 35, 280)}ms">
+    <article${anchor} class="product-card${featuredClass}" style="transition-delay: ${Math.min(index * 35, 280)}ms">
       <div class="product-media">
         <span class="rank">${String(index + 1).padStart(2, "0")}</span>
         ${quantity}
@@ -632,4 +641,30 @@ tabs.forEach((tab, tabIndex) => {
   });
 });
 
+function openUpdatedProduct(hash) {
+  const update = updates.find(({ product }) => hash === `#${product.id}`);
+  if (!update) return;
+
+  const { category, product } = update;
+  if (panel.getAttribute("aria-labelledby") !== `tab-${category}`) {
+    renderCategory(category);
+  }
+  const card = document.getElementById(product.id);
+  card.focus({ preventScroll: true });
+  card.scrollIntoView({ block: "start" });
+}
+
+updatesList.innerHTML = updates.map(({ product }) => `
+  <li>
+    <span class="update-label">${product.update}</span>
+    <a href="#${product.id}">${product.name}</a>
+  </li>`).join("");
+
+updatesList.addEventListener("click", (event) => {
+  const link = event.target.closest("a");
+  if (link?.hash === window.location.hash) openUpdatedProduct(link.hash);
+});
+
+window.addEventListener("hashchange", () => openUpdatedProduct(window.location.hash));
 renderCategory("electronics");
+openUpdatedProduct(window.location.hash);
