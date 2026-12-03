@@ -439,6 +439,15 @@ const wishlist = {
       featured: true,
     },
     {
+      name: "Nike Phantom 6 Low Pro AG",
+      retailer: "Nike",
+      price: "$160.00",
+      note: "White/Dusty Cactus · artificial grass · size TBD",
+      description: "Low-cut soccer cleats with a textured upper and short studs designed for longer artificial grass.",
+      image: "assets/images/soccer-10-nike-phantom.png",
+      url: "https://www.nike.com/t/phantom-6-low-pro-artificial-grass-soccer-cleats-I7PQOlH6/HQ2317-100",
+    },
+    {
       name: "adidas UEFA Champions League Competition Ball",
       retailer: "Amazon",
       price: "$74.98",
