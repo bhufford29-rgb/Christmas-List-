@@ -31,6 +31,18 @@ const wishlist = {
       url: "https://www.amazon.com/dp/B0FMF556F1",
     },
     {
+      id: "gopro-hero12-black",
+      update: "New",
+      name: "GoPro HERO12 Black",
+      retailer: "GoPro",
+      price: "Check price",
+      verified: false,
+      note: "5.3K60 video · HyperSmooth 6.0",
+      description: "A waterproof action camera with HDR video and an included Enduro battery.",
+      image: "assets/images/38-gopro-hero12.jpg",
+      url: "https://gopro.com/en/us/shop/cameras/hero12-black/CHDHX-121-master.html",
+    },
+    {
       name: "F405 Wing Mini Flight Controller",
       retailer: "Amazon",
       price: "$125.99",
@@ -47,6 +59,28 @@ const wishlist = {
       description: "A 915MHz / 2.4GHz diversity receiver for long-range FPV and RC applications.",
       image: "assets/images/20-gemini-receiver.jpg",
       url: "https://www.amazon.com/dp/B0HGDDB8BR",
+    },
+    {
+      id: "flyfishrc-tool-kit",
+      update: "New",
+      name: "FlyFishRC 9-Piece Tool Kit",
+      retailer: "FlyFishRC",
+      price: "$23.99",
+      note: "9-piece FPV tool kit · zip case",
+      description: "A portable kit with hex drivers and a prop wrench for FPV repairs.",
+      image: "assets/images/36-flyfish-tool-kit.jpg",
+      url: "https://www.flyfishrc.com/en/product/FlyFishRC-Tool-Kit-9PCS",
+    },
+    {
+      id: "ethix-heated-lipo-bag",
+      update: "New",
+      name: "ETHIX Heated Deluxe LiPo Bag V2",
+      retailer: "Team BlackSheep",
+      price: "$64.95",
+      note: "Insulated battery bag · built-in heater",
+      description: "A zippered FPV battery bag with a voltage display and a USB charging output.",
+      image: "assets/images/37-ethix-bag.jpg",
+      url: "https://www.team-blacksheep.com/products/prod:ethix_deluxe_bag",
     },
     {
       section: "Smart Home & LED Lighting",
@@ -170,6 +204,39 @@ const wishlist = {
       url: "https://www.amazon.com/dp/B0H8XY1M5B?smid=A30MIYRTO6RN4I&psc=1",
     },
     {
+      id: "fanttik-v8-apex",
+      update: "New",
+      name: "Fanttik Slim V8 APEX Cordless Vacuum",
+      retailer: "Amazon",
+      price: "$75.99",
+      note: "Black · 19 kPa · USB-C charging",
+      description: "A compact cordless vacuum and air duster for cars, desks, and keyboards.",
+      image: "assets/images/33-fanttik-v8.jpg",
+      url: "https://www.amazon.com/dp/B0CQYTNNW7?th=1",
+    },
+    {
+      id: "fanttik-a10-pro",
+      update: "New",
+      name: "Fanttik A10 Pro Laser Tape Measure",
+      retailer: "Amazon",
+      price: "$89.99",
+      note: "165 ft laser range · 9.8 ft tape",
+      description: "A rechargeable laser distance meter and digital tape measure in one tool.",
+      image: "assets/images/34-fanttik-a10.jpg",
+      url: "https://www.amazon.com/dp/B0F8VQVS28",
+    },
+    {
+      id: "fanttik-c11-ultra",
+      update: "New",
+      name: "Fanttik C11 Ultra Electric Cardboard Cutter",
+      retailer: "Amazon",
+      price: "$99.99",
+      note: "BowGuide 2.0 · rotary blade",
+      description: "A cordless rotary cutter for breaking down boxes and cutting cardboard for crafts.",
+      image: "assets/images/35-fanttik-c11.jpg",
+      url: "https://www.amazon.com/dp/B0HF84BGW1",
+    },
+    {
       section: "3D Printing & Workshop",
       name: "Bambu Lab X2D",
       retailer: "Bambu Lab",
@@ -220,7 +287,6 @@ const wishlist = {
     {
       section: "PC & Desk Setup",
       id: "nzxt-n7-b550",
-      update: "Updated listing",
       name: "NZXT N7 B550 · Matte White",
       retailer: "Memory4Less",
       price: "$400.67",
@@ -441,7 +507,6 @@ const wishlist = {
     },
     {
       id: "strikesphere-soccerbot",
-      update: "New",
       name: "StrikeSphere SoccerBot 2.0",
       retailer: "DICK’S Sporting Goods",
       price: "$59.99",
@@ -559,9 +624,10 @@ const updatesList = document.querySelector("#wishlist-updates");
 const updatesDialog = document.querySelector("#updates-dialog");
 const dialogUpdatesList = document.querySelector("#updates-dialog-list");
 const openUpdatesLink = document.querySelector("#open-updates");
-const updates = Object.entries(wishlist).flatMap(([category, products]) =>
-  products.filter(({ id, update }) => id && update).map((product) => ({ category, product }))
+const linkedProducts = Object.entries(wishlist).flatMap(([category, products]) =>
+  products.filter(({ id }) => id).map((product) => ({ category, product }))
 );
+const updates = linkedProducts.filter(({ product }) => product.update);
 const updatesStorageKey = "christmas-wishlist:seen-updates";
 const updatesVersion = JSON.stringify(updates);
 
@@ -647,7 +713,7 @@ tabs.forEach((tab, tabIndex) => {
 });
 
 function openUpdatedProduct(hash) {
-  const update = updates.find(({ product }) => hash === `#${product.id}`);
+  const update = linkedProducts.find(({ product }) => hash === `#${product.id}`);
   if (!update) return;
 
   const { category, product } = update;
