@@ -1,4 +1,4 @@
-# Ben's Christmas Wishlist · 2026
+# Ben's Wish List
 
 A buildless, editable GitHub Pages website using plain HTML, CSS, and JavaScript.
 
